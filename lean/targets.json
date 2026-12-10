@@ -24,6 +24,30 @@
           "value": "该问题检验构造独立奇圈横截集的算法中，修复步骤所需的交换阶段数是否能由与图无关的常数控制。"
         }
       },
+      "review": {
+        "boundary_cases": "The comparison includes degree three and residual frustration one. The graph exclusions and residual condition apply before the endpoint quantifier. The first stage has index zero and its test can remove one original vertex.",
+        "correspondence": {
+          "conclusion": "A uniform natural C would bound the number of vertices in S missing from some same-size augmentable T for every eligible pair (G,S).",
+          "correspondence": "Proposition 15 tests single-vertex exchanges from Tⱼ after j exchanges starting at S. Any success at that stage misses at most j+1 original vertices, which gives the implication used for the refutation.",
+          "definitions": "Appendix B defines phi, independent tight sets, augmentation and stuckness. Section II defines the frustration count by optimal two-colouring, and the deletion operation means the induced complement.",
+          "hypotheses": "Proposition 15 assumes a connected subcubic graph distinct from K₄ and a stuck tight set S with positive residual frustration.",
+          "reviewer": "site-review-JSoEkTDypp3n7Q8xr-2nIglMLDg1X86Ict32-dDpDQI",
+          "scope": "The fixed proposition quantifies over all eligible finite graphs. The paper’s algorithm provides the implication from a stage bound to a displacement bound. The pinned Lean result refutes the latter.",
+          "source_statement": "Open Problem (1) on page 7 of §VIII asks if the chain length in Proposition 15 and Corollary 16 is bounded by a constant."
+        },
+        "dependencies": "The manuscript uses the authors’ frustration and tight-set definitions and Proposition 15’s exchange recurrence. The frozen file uses Mathlib for graphs and finite sets, and its definitions and quantifiers match the pinned claim after renaming.",
+        "domains": "The domain comprises finite connected simple graphs of maximum degree at most three excluding K₄ up to isomorphism, their finite vertex subsets, and natural counts.",
+        "evidence": {
+          "audit_sha256": "99b415c70e8366a0c59ef6b7a3a82067681d498ca17aa77f66b8fad92a38c03d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5fe547b9eddc46dbbfd46091b3f760f6c012a2f8c2d11b1d84d297bea40b6146"
+        },
+        "nonvacuity": "Appendix B, page 11, reports a twelve-vertex input with stuck S and positive residual frustration. Proposition 15 guarantees a same-size augmentable endpoint for each eligible start.",
+        "preparer": "site-publication-ea34114023f8da591dffc85f5857d02685625ccd",
+        "reviewer": "site-review-JSoEkTDypp3n7Q8xr-2nIglMLDg1X86Ict32-dDpDQI",
+        "source_sha256": "09bbb5dc55e4a0e3406e4ce3fbe4ac71268d9ebf36580f88bd905ca6b9770f7f",
+        "target_digest": "49b23b5015da380130ae6aa0da7b12ce78da0d185e790e9cdd2d9fa562a5387b"
+      },
       "source": {
         "authors": [
           "Jeehoon Choi",
@@ -38,7 +62,7 @@
         "revision": "ea34114023f8da591dffc85f5857d02685625ccd",
         "sha256": "09bbb5dc55e4a0e3406e4ce3fbe4ac71268d9ebf36580f88bd905ca6b9770f7f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "49b23b5015da380130ae6aa0da7b12ce78da0d185e790e9cdd2d9fa562a5387b"
     }
   }
