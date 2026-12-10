@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree bound includes degree three and lower degrees. The isomorphism test excludes any relabelling of the entire K₄ graph.",
+      "clause": "graph-domain",
+      "conclusion": "Every graph satisfying the three implications is then subject to the assertion for all admissible initial sets S.",
+      "definitions": "SimpleGraph encodes symmetric irreflexive adjacency. Fintype supplies finiteness, and completeGraph on Fin 4 represents K₄.",
+      "dependencies": "The finite, decidable instances permit counting and induced-graph operations. Finite graphs admit these instances and can be relabelled on a finite type.",
+      "hypotheses": "Connectedness, degree at most three, and absence of an isomorphism to K₄ are the three graph assumptions in Proposition 15.",
+      "nonvacuity": "The paper gives a connected subcubic example on twelve vertices in Appendix B, page 11, so this graph domain admits instances with a stuck start.",
+      "quantifiers": "After fixing C, the target universally quantifies over finite vertex types and simple graphs and checks the degree of every vertex.",
+      "scope_and_credit": "The graph assumptions come from Choi, Yoo, Kim, Kwon and Won, Appendix B, Proposition 15. The statement applies to planar and nonplanar graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant colouring exists even when the vertex set is empty. With zero edges the only count is zero.",
+      "clause": "frustration",
+      "conclusion": "The range is nonempty and finite, so the infimum is the attained minimum number of monochromatic edges.",
+      "definitions": "The auxiliary mono function filters unordered edges by equality of the two endpoint colours, and frustration takes the natural infimum of their counts.",
+      "dependencies": "This definition uses the finite edge set, Sym2 to count unordered edges once, and the natural-number infimum.",
+      "hypotheses": "The finite simple graph has a decidable adjacency relation so its edge set can be counted. The colouring may use either or both Boolean values.",
+      "nonvacuity": "The function is defined on every finite graph and can take positive values, for example on a triangle.",
+      "quantifiers": "The range includes the counts obtained by every function from the finite vertex type to Bool.",
+      "scope_and_credit": "The authors define the frustration count in §II, page 3, and recall the two-colour convention in Appendix B, page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With X empty the induced graph is the whole graph. With X all vertices the induced graph has no edges and contributes zero.",
+      "clause": "induced-phi",
+      "conclusion": "The formula computes the value compared with fr(G) in tightness and uses the same induced graph as the residual premise.",
+      "definitions": "The subtype determined by v ∉ X carries induced adjacency. The formula adds its frustration to the cardinality of X.",
+      "dependencies": "Finset.card counts removed vertices, and SimpleGraph.induce preserves adjacency between each pair of surviving vertices.",
+      "hypotheses": "The operation accepts any finite set X and uses the same finite graph data as the frustration definition.",
+      "nonvacuity": "This applies to arbitrary deletions and is used for S, T and the one-vertex augmentation insert v X.",
+      "quantifiers": "For each finite vertex set X in a fixed graph G, the definition evaluates a natural number.",
+      "scope_and_credit": "The formula for phi is from Appendix B, page 9, and supplies the graph-theoretic deletion used throughout Proposition 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is independent and has phi value fr(G), so it is tight, as stated by the authors.",
+      "clause": "tight",
+      "conclusion": "The conjunction is used for the initial set, the endpoint set and its one-vertex enlargement.",
+      "definitions": "IsIndepSet expresses pairwise nonadjacency of distinct elements, and phi computes the sum for vertex deletion.",
+      "dependencies": "The predicate uses Mathlib graph independence, the previously defined phi, and natural equality.",
+      "hypotheses": "The definition requires independence of X along with equality at the original graph frustration.",
+      "nonvacuity": "Tightness has witnesses in every finite graph through the empty set and allows nonempty sets under the same formula.",
+      "quantifiers": "For each fixed graph and vertex set X, the predicate requires both the independence and the equality clauses.",
+      "scope_and_credit": "The tightness predicate is the mathematical definition on page 9 of Appendix B in the authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The requirement v ∉ X means a successful augmentation increases the cardinality by one, including when X is empty.",
+      "clause": "augmentable-stuck",
+      "conclusion": "The premise Stuck G S and the conclusion Augmentable G T express the two statuses used in the constructive version.",
+      "definitions": "Finset.insert represents adjoining a single new vertex and Tight on the enlarged set checks independence and the phi equality.",
+      "dependencies": "The definitions depend on Tight and insert, so the paper’s two requirements on the augmented set follow from a single predicate.",
+      "hypotheses": "Both predicates first require the original set X to be tight. An augmentation witness must be new and preserve tightness.",
+      "nonvacuity": "Appendix B, page 11, lists a stuck input with three vertices in a twelve-vertex graph and applies Proposition 15 to obtain an augmentable endpoint.",
+      "quantifiers": "Augmentability quantifies existentially over a vertex outside X. With X tight, stuckness excludes every such witness.",
+      "scope_and_credit": "The authors define both statuses under Constructive version in Appendix B, page 10, before Proposition 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Residual frustration one satisfies the premise. At zero the premise fails and no exchange stage is required by this statement.",
+      "clause": "positive-residual",
+      "conclusion": "Under these hypotheses the formal goal supplies a same-size augmentable set with the stated bound.",
+      "definitions": "The residual frustration is evaluated on the induced complement of S, with 1 ≤ fr equivalent to positive natural frustration.",
+      "dependencies": "The source uses a frustrated odd-cycle component to seed its chain. The target uses only the common graph and set assumptions needed for the displacement consequence.",
+      "hypotheses": "Proposition 15 assumes a stuck tight start and at least one frustrated edge in an optimal colouring of the residual graph.",
+      "nonvacuity": "The page 11 example states a stuck S with positive residual frustration, so the combined antecedent is realized.",
+      "quantifiers": "For every initial finite set S, both the stuck and residual hypotheses must hold before the endpoint is requested.",
+      "scope_and_credit": "The positive residual premise is attributed to the authors’ Proposition 15, Appendix B, page 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "C may equal zero. Equal size and zero missed vertices then force T = S, which is incompatible with a stuck S and an augmentable T.",
+      "clause": "uniform-bound",
+      "conclusion": "For every eligible pair (G,S), the assertion seeks a witness T within the same C.",
+      "definitions": "A bound on an integer count can be taken to be a natural number. Here the count is the cardinality of a set difference.",
+      "dependencies": "The outer quantifier matches the necessary consequence obtained from the stage-count question using the exchange rule on page 10.",
+      "hypotheses": "After choosing C the only restrictions are the graph domain and the stuckness and positive residual hypotheses stated in the manuscript.",
+      "nonvacuity": "Proposition 15 supplies a same-size augmentable endpoint, while its component bound can depend on the input. Uniformity adds a substantive requirement.",
+      "quantifiers": "A single natural C precedes all graph and initial-set choices, so it is independent of graph size, graph structure and S.",
+      "scope_and_credit": "The authors ask for a universal stage bound in §VIII, item (1). The manuscript formulates its necessary displacement consequence as the formal target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each exchange replaces one vertex and preserves cardinality. A subsequent augmentation raises cardinality by one.",
+      "clause": "same-size-endpoint",
+      "conclusion": "The witness must be augmentable with cardinality exactly S.card. The witness is the set immediately before any further augmentation.",
+      "definitions": "Augmentable includes tightness of T and existence of an outside vertex making a tight enlargement.",
+      "dependencies": "The required witness properties use the previously defined Augmentable and Finset.card and mirror the endpoint in Proposition 15.",
+      "hypotheses": "The original S is stuck and the residual graph has positive frustration. Proposition 15 finds an exchange endpoint under these assumptions.",
+      "nonvacuity": "Proposition 15 proves existence of such an endpoint under the stated hypotheses, which makes the additional uniform bound the question at issue.",
+      "quantifiers": "The existential endpoint T is chosen after the graph and initial set, and its augmenting vertex is local to that endpoint.",
+      "scope_and_credit": "The existence of the same-size endpoint is the authors’ result in Proposition 15. The uniform displacement condition is the part under review.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Displacement zero is permitted by the bound, and an endpoint that misses exactly C original vertices satisfies the weak inequality.",
+      "clause": "displacement",
+      "conclusion": "The displayed weak upper bound is exactly the condition (S \\ T).card ≤ C in Lean.",
+      "definitions": "Finset difference S \\ T counts the vertices originally in S that are absent from T. For equal-sized sets this also counts the new vertices of T.",
+      "dependencies": "This static cardinality clause is the endpoint consequence of the exchange procedure and is the exact quantity in the pinned TrureTuring claim.",
+      "hypotheses": "Each single-vertex exchange removes at most one element originally in S, so an endpoint reached in k exchanges misses at most k initial vertices.",
+      "nonvacuity": "Positive displacement can be forced for a stuck start, since a same-size augmentable endpoint cannot coincide with that start.",
+      "quantifiers": "The inequality is imposed on the same existential T that satisfies augmentability and the cardinality equality.",
+      "scope_and_credit": "The manuscript explicitly states this displacement consequence. TrureTuring’s pinned result is a refutation of that formal assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At stage zero a successful test can already swap one vertex. Counting that test explains the j+1 term and permits a uniform additive adjustment if bounding the index.",
+      "clause": "stage-implication",
+      "conclusion": "At index j the endpoint misses at most j+1 initial vertices. A uniform stage bound thus implies the exact endpoint clause anchored in Lean, and its negation refutes the uniform stage bound.",
+      "definitions": "The chain starts at T₀ = S and uses a single swap per transition. Each tested candidate at stage j uses one additional swap from Tⱼ.",
+      "dependencies": "The bridge is a consequence of the recurrence and the successful test in Proposition 15. The Lean fragment expresses the endpoint consequence to which the bridge leads.",
+      "hypotheses": "Under Proposition 15 an odd-cycle component of G minus S seeds the chain. If the number of stages is uniformly bounded, a successful tested endpoint occurs within that bound.",
+      "nonvacuity": "Proposition 15 guarantees an endpoint within the number of components of G minus S for each eligible input, so the argument concerns actual terminating searches.",
+      "quantifiers": "The paper indexes stages by j ≥ 0 and tests every eligible exchange at each stage. A bound uniform over runs gives a bound uniform over eligible inputs.",
+      "scope_and_credit": "The paper supplies the rule and asks the stage question. The TrureTuring theorem has type ¬ claim and settles the question through the implication described in the manuscript.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5fe547b9eddc46dbbfd46091b3f760f6c012a2f8c2d11b1d84d297bea40b6146",
+  "repository": "lean4human/L4H-20261210-083806-CCFC-ChoiYooKimKwonWonHealingChainBound",
+  "reviewer_operation": "site-review-JSoEkTDypp3n7Q8xr-2nIglMLDg1X86Ict32-dDpDQI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the graph domain, frustration, induced deletion, tightness, augmentation and stuckness, then quantifies a single C before G and S and asks for a same-size augmentable T with bounded displacement. The ten clause anchors cover every condition in that assertion and the separate inference from the paper, arXiv:2610.41277v1, §VIII item (1) and Appendix B. Every test at stage j adds one exchange to the j exchanges reaching Tⱼ, so a uniform stage bound would yield the frozen assertion. The pinned Lean refutation therefore settles the paper’s question by contraposition.",
+  "source_digest": "09bbb5dc55e4a0e3406e4ce3fbe4ac71268d9ebf36580f88bd905ca6b9770f7f",
+  "target_id": "proposition"
+}
