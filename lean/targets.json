@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083806-CCFC-ChoiYooKimKwonWonHealingChainBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In Open Problem (1), Choi, Yoo, Kim, Kwon and Won ask whether the exchange chain in Proposition 15 has a uniform bound on its number of stages. Proposition 15 starts at a stuck tight set $S$ with $\\mathrm{fr}(G-S)\\ge 1$ and searches for an augmentable tight set of size $|S|$.\n\nThe Lean target is the following necessary consequence of a uniform stage bound. Does there exist $C\\in\\mathbb{N}$ such that, for every $G$ as above and every stuck tight set $S$ with $\\mathrm{fr}(G-S)\\ge 1$, there is an augmentable tight set $T$ of size $|S|$ for which $|S\\setminus T|\\le C$?\n\nThe chain starts at $T_0=S$. It reaches $T_j$ after $j$ single-vertex exchanges, then tests one more exchange at stage $j$. Each tested set therefore omits at most $j+1$ vertices of $S$. Refuting the displacement bound also refutes a uniform bound on the number of stages.",
+          "title": "Choi–Yoo–Kim–Kwon–Won open problem (1) on a uniform bound for healing chains",
+          "value": "The question tests whether the repair step in the constructive algorithm for an independent odd cycle transversal can use a graph-independent number of exchange stages."
+        },
+        "zh": {
+          "statement": "Choi、Yoo、Kim、Kwon 和 Won 在开放问题 (1) 中问，命题 15 的交换链所需阶段数是否存在统一上界。命题 15 从满足 $\\mathrm{fr}(G-S)\\ge 1$ 的停滞紧集 $S$ 出发，寻找与 $S$ 同样大小的可增广紧集。\n\n若阶段数存在统一上界，则必有下列性质，本题以此为 Lean 目标。是否存在 $C\\in\\mathbb{N}$，使得对上述每个 $G$ 和每个满足 $\\mathrm{fr}(G-S)\\ge 1$ 的停滞紧集 $S$，都存在可增广紧集 $T$，满足 $|T|=|S|$ 且 $|S\\setminus T|\\le C$？\n\n链从 $T_0=S$ 出发，经 $j$ 次单顶点交换到达 $T_j$，然后在第 $j$ 阶段再测试一次交换。因此，该阶段测试的任一集合至多遗漏 $S$ 中的 $j+1$ 个顶点。否证顶点替换数的统一上界，也就否证了阶段数的统一上界。",
+          "title": "Choi–Yoo–Kim–Kwon–Won 的修复链统一上界问题（开放问题 1）",
+          "value": "该问题检验构造独立奇圈横截集的算法中，修复步骤所需的交换阶段数是否能由与图无关的常数控制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jeehoon Choi",
+          "Suhwan Yoo",
+          "Chaeyeon Kim",
+          "Hee Young Kwon",
+          "Changyeon Won"
+        ],
+        "locator": "Section VIII (Discussion), “Open problems,” item (1), printed and PDF p. 7. Appendix B defines tightness on p. 9, gives the chain rule and Proposition 15 on p. 10, and gives Corollary 16 on p. 11.",
+        "path": "README.md",
+        "prior_credit": "Choi, Yoo, Kim, Kwon and Won give a stage bound depending on the number of components of the vertex-deleted graph in Proposition 15 and ask for a uniform bound. The cited TrureTuring formalization refutes the uniform displacement bound, which is necessary for a uniform stage bound.",
+        "revision": "ea34114023f8da591dffc85f5857d02685625ccd",
+        "sha256": "09bbb5dc55e4a0e3406e4ce3fbe4ac71268d9ebf36580f88bd905ca6b9770f7f"
+      },
+      "state": "preparing",
+      "target_digest": "49b23b5015da380130ae6aa0da7b12ce78da0d185e790e9cdd2d9fa562a5387b"
+    }
+  }
 }
