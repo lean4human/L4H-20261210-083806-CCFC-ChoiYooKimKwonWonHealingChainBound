@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite connected simple graph of maximum degree at most $3$, with $G\\not\\cong K_4$.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Connected → (∀ v, G.degree v ≤ 3) →\n    ¬ Nonempty (G ≃g SimpleGraph.completeGraph (Fin 4))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $H$, let $\\mathrm{fr}(H)$ be the minimum number of monochromatic edges over all two-colourings of $V(H)$.",
+      "id": "frustration",
+      "lean_fragment": "sInf (Set.range (fun c : V → Bool => (ChoiHealing.mono G c).card))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a vertex set $X$, write $G-X$ for the subgraph induced by the vertices outside $X$ and put $\\phi(X)=|X|+\\mathrm{fr}(G-X)$.",
+      "id": "induced-phi",
+      "lean_fragment": "X.card + ChoiHealing.frustration (G.induce {v | v ∉ X})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set $X$ is tight if it is independent and $\\phi(X)=\\mathrm{fr}(G)$.",
+      "id": "tight",
+      "lean_fragment": "G.IsIndepSet (X : Set V) ∧ ChoiHealing.phi G X = ChoiHealing.frustration G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A tight set $X$ is augmentable if there is a vertex $v\\notin X$ such that $X\\cup\\{v\\}$ is tight. A tight set is stuck if no such vertex exists.",
+      "id": "augmentable-stuck",
+      "lean_fragment": "ChoiHealing.Tight G X ∧ ∃ v, v ∉ X ∧ ChoiHealing.Tight G (insert v X)\n\n/-- A tight set is stuck when it has no tight independent augmentation. -/\ndef ChoiHealing.Stuck {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (X : Finset V) : Prop :=\n  ChoiHealing.Tight G X ∧ ¬ ChoiHealing.Augmentable G X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Proposition 15 starts at a stuck tight set $S$ with $\\mathrm{fr}(G-S)\\ge 1$ and searches for an augmentable tight set of size $|S|$.",
+      "id": "positive-residual",
+      "lean_fragment": "∀ S : Finset V, ChoiHealing.Stuck G S → 1 ≤ ChoiHealing.frustration (G.induce {v | v ∉ S}) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist $C\\in\\mathbb{N}$ such that, for every $G$ as above and every stuck tight set $S$ with $\\mathrm{fr}(G-S)\\ge 1$,",
+      "id": "uniform-bound",
+      "lean_fragment": "∃ C : ℕ, ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is an augmentable tight set $T$ of size $|S|$ for which $|S\\setminus T|\\le C$?",
+      "id": "same-size-endpoint",
+      "lean_fragment": "∃ T : Finset V, ChoiHealing.Augmentable G T ∧ T.card = S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is an augmentable tight set $T$ of size $|S|$ for which $|S\\setminus T|\\le C$?",
+      "id": "displacement",
+      "lean_fragment": "T.card = S.card ∧ (S \\ T).card ≤ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chain starts at $T_0=S$. It reaches $T_j$ after $j$ single-vertex exchanges, then tests one more exchange at stage $j$. Each tested set therefore omits at most $j+1$ vertices of $S$. Refuting the displacement bound also refutes a uniform bound on the number of stages.",
+      "id": "stage-implication",
+      "lean_fragment": "∃ T : Finset V, ChoiHealing.Augmentable G T ∧ T.card = S.card ∧ (S \\ T).card ≤ C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ea34114023f8da591dffc85f5857d02685625ccd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target states the bounded displacement consequence. At stage j every tested candidate is a single exchange from the set reached by j exchanges from the start, so it misses at most j+1 initial vertices. Contraposition transfers the refutation to the paper’s stage question.",
+      "credit": "Jeehoon Choi, Suhwan Yoo, Chaeyeon Kim, Hee Young Kwon, and Changyeon Won pose Open Problem (1) in arXiv:2610.41277v1, §VIII, page 7. Appendix B supplies the graph and exchange rules. TrureTuring provides the pinned Lean refutation of the displacement claim at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The authors’ constructive repair step moves from a stuck tight set of positive residual frustration to a same-size set that can be enlarged. Proposition 15 bounds the number of stages by the number of components after deletion, and Open Problem (1) asks for a bound independent of the input.",
+      "statement": "In Open Problem (1), Choi, Yoo, Kim, Kwon and Won ask whether the exchange chain in Proposition 15 has a uniform bound on its number of stages. Proposition 15 starts at a stuck tight set $S$ with $\\mathrm{fr}(G-S)\\ge 1$ and searches for an augmentable tight set of size $|S|$.\n\nThe Lean target is the following necessary consequence of a uniform stage bound. Does there exist $C\\in\\mathbb{N}$ such that, for every $G$ as above and every stuck tight set $S$ with $\\mathrm{fr}(G-S)\\ge 1$, there is an augmentable tight set $T$ of size $|S|$ for which $|S\\setminus T|\\le C$?\n\nThe chain starts at $T_0=S$. It reaches $T_j$ after $j$ single-vertex exchanges, then tests one more exchange at stage $j$. Each tested set therefore omits at most $j+1$ vertices of $S$. Refuting the displacement bound also refutes a uniform bound on the number of stages.",
+      "title": "Choi–Yoo–Kim–Kwon–Won open problem (1) on a uniform bound for healing chains"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标刻画统一阶段数上界所蕴含的统一替换数上界。第 j 阶段逐一测试候选交换，每个候选集合至多遗漏初始紧集的 j+1 个顶点。由逆否命题，替换数上界的否证回答原文的阶段数问题。",
+      "credit": "Jeehoon Choi、Suhwan Yoo、Chaeyeon Kim、Hee Young Kwon 与 Changyeon Won 在 arXiv:2610.41277v1 第 VIII 节第 7 页提出开放问题 (1)，并在附录 B 定义紧集与交换规则。TrureTuring 的固定声明在提交 1161e97e2525bf5f234321685d4420c8c52f30a4 否证顶点替换数上界。",
+      "motivation": "作者的构造算法需要从残余受挫数为正的停滞紧集，换到可继续增广的等大紧集。命题 15 用删点后的分量数界定阶段数，开放问题 (1) 问能否给出与输入无关的上界。",
+      "statement": "Choi、Yoo、Kim、Kwon 和 Won 在开放问题 (1) 中问，命题 15 的交换链所需阶段数是否存在统一上界。命题 15 从满足 $\\mathrm{fr}(G-S)\\ge 1$ 的停滞紧集 $S$ 出发，寻找与 $S$ 同样大小的可增广紧集。\n\n若阶段数存在统一上界，则必有下列性质，本题以此为 Lean 目标。是否存在 $C\\in\\mathbb{N}$，使得对上述每个 $G$ 和每个满足 $\\mathrm{fr}(G-S)\\ge 1$ 的停滞紧集 $S$，都存在可增广紧集 $T$，满足 $|T|=|S|$ 且 $|S\\setminus T|\\le C$？\n\n链从 $T_0=S$ 出发，经 $j$ 次单顶点交换到达 $T_j$，然后在第 $j$ 阶段再测试一次交换。因此，该阶段测试的任一集合至多遗漏 $S$ 中的 $j+1$ 个顶点。否证顶点替换数的统一上界，也就否证了阶段数的统一上界。",
+      "title": "Choi–Yoo–Kim–Kwon–Won 的修复链统一上界问题（开放问题 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083806-CCFC-ChoiYooKimKwonWonHealingChainBound",
+  "review_scope": {
+    "boundary_cases": "The comparison includes degree three and residual frustration one. The graph exclusions and residual condition apply before the endpoint quantifier. The first stage has index zero and its test can remove one original vertex.",
+    "correspondence": {
+      "conclusion": "A uniform natural C would bound the number of vertices in S missing from some same-size augmentable T for every eligible pair (G,S).",
+      "correspondence": "Proposition 15 tests single-vertex exchanges from Tⱼ after j exchanges starting at S. Any success at that stage misses at most j+1 original vertices, which gives the implication used for the refutation.",
+      "definitions": "Appendix B defines phi, independent tight sets, augmentation and stuckness. Section II defines the frustration count by optimal two-colouring, and the deletion operation means the induced complement.",
+      "hypotheses": "Proposition 15 assumes a connected subcubic graph distinct from K₄ and a stuck tight set S with positive residual frustration.",
+      "reviewer": "site-review-JSoEkTDypp3n7Q8xr-2nIglMLDg1X86Ict32-dDpDQI",
+      "scope": "The fixed proposition quantifies over all eligible finite graphs. The paper’s algorithm provides the implication from a stage bound to a displacement bound. The pinned Lean result refutes the latter.",
+      "source_statement": "Open Problem (1) on page 7 of §VIII asks if the chain length in Proposition 15 and Corollary 16 is bounded by a constant."
+    },
+    "dependencies": "The manuscript uses the authors’ frustration and tight-set definitions and Proposition 15’s exchange recurrence. The frozen file uses Mathlib for graphs and finite sets, and its definitions and quantifiers match the pinned claim after renaming.",
+    "domains": "The domain comprises finite connected simple graphs of maximum degree at most three excluding K₄ up to isomorphism, their finite vertex subsets, and natural counts.",
+    "nonvacuity": "Appendix B, page 11, reports a twelve-vertex input with stuck S and positive residual frustration. Proposition 15 guarantees a same-size augmentable endpoint for each eligible start.",
+    "preparer": "site-publication-ea34114023f8da591dffc85f5857d02685625ccd",
+    "reviewer": "site-review-JSoEkTDypp3n7Q8xr-2nIglMLDg1X86Ict32-dDpDQI",
+    "source_sha256": "09bbb5dc55e4a0e3406e4ce3fbe4ac71268d9ebf36580f88bd905ca6b9770f7f",
+    "target_digest": "49b23b5015da380130ae6aa0da7b12ce78da0d185e790e9cdd2d9fa562a5387b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeehoon Choi",
+      "Suhwan Yoo",
+      "Chaeyeon Kim",
+      "Hee Young Kwon",
+      "Changyeon Won"
+    ],
+    "locator": "Section VIII (Discussion), “Open problems,” item (1), printed and PDF p. 7. Appendix B defines tightness on p. 9, gives the chain rule and Proposition 15 on p. 10, and gives Corollary 16 on p. 11.",
+    "path": "README.md",
+    "prior_credit": "Choi, Yoo, Kim, Kwon and Won give a stage bound depending on the number of components of the vertex-deleted graph in Proposition 15 and ask for a uniform bound. The cited TrureTuring formalization refutes the uniform displacement bound, which is necessary for a uniform stage bound.",
+    "revision": "ea34114023f8da591dffc85f5857d02685625ccd",
+    "sha256": "09bbb5dc55e4a0e3406e4ce3fbe4ac71268d9ebf36580f88bd905ca6b9770f7f"
+  },
+  "source_digest": "09bbb5dc55e4a0e3406e4ce3fbe4ac71268d9ebf36580f88bd905ca6b9770f7f",
+  "sources": {
+    "README.md": {
+      "sha256": "09bbb5dc55e4a0e3406e4ce3fbe4ac71268d9ebf36580f88bd905ca6b9770f7f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Tactic.FinCases\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\n\nopen Finset\n\nprivate noncomputable def ChoiHealing.mono {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (c : V → Bool) : Finset (Sym2 V) := by\n  classical\n  exact G.edgeFinset.filter\n    (Sym2.lift ⟨fun u v => c u = c v, fun _ _ => propext eq_comm⟩)\n\n/-- The minimum number of monochromatic unordered edges of a Boolean colouring. -/\nnoncomputable def ChoiHealing.frustration {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : ℕ :=\n  sInf (Set.range (fun c : V → Bool => (ChoiHealing.mono G c).card))\n\n/-- Vertex deletion uses the actual induced graph on the complement. -/\nnoncomputable def ChoiHealing.phi {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (X : Finset V) : ℕ :=\n  X.card + ChoiHealing.frustration (G.induce {v | v ∉ X})\n\n/-- Tightness includes independence, as in Appendix B. -/\ndef ChoiHealing.Tight {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (X : Finset V) : Prop :=\n  G.IsIndepSet (X : Set V) ∧ ChoiHealing.phi G X = ChoiHealing.frustration G\n\n/-- A tight set is augmentable by a new vertex while preserving tightness. -/\ndef ChoiHealing.Augmentable {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (X : Finset V) : Prop :=\n  ChoiHealing.Tight G X ∧ ∃ v, v ∉ X ∧ ChoiHealing.Tight G (insert v X)\n\n/-- A tight set is stuck when it has no tight independent augmentation. -/\ndef ChoiHealing.Stuck {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (X : Finset V) : Prop :=\n  ChoiHealing.Tight G X ∧ ¬ ChoiHealing.Augmentable G X\n\n/-- A uniform bound on replacements before augmentation is possible. -/\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℕ, ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Connected → (∀ v, G.degree v ≤ 3) →\n    ¬ Nonempty (G ≃g SimpleGraph.completeGraph (Fin 4)) →\n    ∀ S : Finset V, ChoiHealing.Stuck G S → 1 ≤ ChoiHealing.frustration (G.induce {v | v ∉ S}) →\n    ∃ T : Finset V, ChoiHealing.Augmentable G T ∧ T.card = S.card ∧ (S \\ T).card ≤ C\n",
+    "state": "preparing",
+    "target_digest": "49b23b5015da380130ae6aa0da7b12ce78da0d185e790e9cdd2d9fa562a5387b"
+  },
+  "target_id": "proposition"
+}
